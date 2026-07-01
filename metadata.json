@@ -1,0 +1,6 @@
+{
+  "name": "ChipMouse — Sinov Maydoni",
+  "description": "Laboratoriyada yaratilgan aqlli sichqonchaning sarguzashtlari — Bolalar uchun qiziqarli top-down boshqotirma va matematik ta'limiy o'yin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
