@@ -338,7 +338,7 @@ const STAGES: LevelData[] = [
     id: 5,
     name: "Maxfiy Laboratoriya 🧪",
     theme: "secret_lab",
-    description: "ChipMouse yaratilgan joy! Yuqori texnologiyali laboratoriya xonalari va burchaklari.",
+    description: "Mause yaratilgan joy! Yuqori texnologiyali laboratoriya xonalari va burchaklari.",
     gridSize: 15,
     themeColors: {
       bg: "bg-slate-100",
@@ -389,10 +389,10 @@ export default function App() {
   const [score, setScore] = useState<number>(0);
   const [coinsCollectedThisRun, setCoinsCollectedThisRun] = useState<number>(0);
   const [totalCoins, setTotalCoins] = useState<number>(() => {
-    return Number(localStorage.getItem("chipmouse_coins") || "10"); // start with 10 coins
+    return Number(localStorage.getItem("mause_coins") || "10"); // start with 10 coins
   });
   const [highestLevelUnlocked, setHighestLevelUnlocked] = useState<number>(() => {
-    return Number(localStorage.getItem("chipmouse_unlocked_level") || "1");
+    return Number(localStorage.getItem("mause_unlocked_level") || "1");
   });
 
   // Sound and speed settings
@@ -402,7 +402,7 @@ export default function App() {
 
   // Shop & Customizations
   const [shopItems, setShopItems] = useState<ShopItem[]>(() => {
-    const saved = localStorage.getItem("chipmouse_shop_items");
+    const saved = localStorage.getItem("mause_shop_items");
     if (saved) {
       return JSON.parse(saved);
     }
@@ -420,10 +420,10 @@ export default function App() {
   });
 
   const [activeAccessory, setActiveAccessory] = useState<string>(() => {
-    return localStorage.getItem("chipmouse_active_accessory") || "none";
+    return localStorage.getItem("mause_active_accessory") || "none";
   });
   const [activeLightColor, setActiveLightColor] = useState<string>(() => {
-    return localStorage.getItem("chipmouse_active_light") || "#10B981";
+    return localStorage.getItem("mause_active_light") || "#10B981";
   });
 
   // Gameplay Dynamic States
@@ -449,27 +449,28 @@ export default function App() {
   // References
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const requestRef = useRef<number | null>(null);
+  const [canvasMounted, setCanvasMounted] = useState(false);
   const targetPosRef = useRef({ x: 40, y: 40 });
 
   // --- LOCALSTORAGE PERSISTENCE SYNC ---
   useEffect(() => {
-    localStorage.setItem("chipmouse_coins", totalCoins.toString());
+    localStorage.setItem("mause_coins", totalCoins.toString());
   }, [totalCoins]);
 
   useEffect(() => {
-    localStorage.setItem("chipmouse_unlocked_level", highestLevelUnlocked.toString());
+    localStorage.setItem("mause_unlocked_level", highestLevelUnlocked.toString());
   }, [highestLevelUnlocked]);
 
   useEffect(() => {
-    localStorage.setItem("chipmouse_shop_items", JSON.stringify(shopItems));
+    localStorage.setItem("mause_shop_items", JSON.stringify(shopItems));
   }, [shopItems]);
 
   useEffect(() => {
-    localStorage.setItem("chipmouse_active_accessory", activeAccessory);
+    localStorage.setItem("mause_active_accessory", activeAccessory);
   }, [activeAccessory]);
 
   useEffect(() => {
-    localStorage.setItem("chipmouse_active_light", activeLightColor);
+    localStorage.setItem("mause_active_light", activeLightColor);
   }, [activeLightColor]);
 
   // --- AUDIO MUTING TOGGLE ---
@@ -1106,7 +1107,7 @@ export default function App() {
       // Restore default compositing
       ctx.restore();
 
-      // D. DRAW THE CHIPMOUSE ITSELF! (Drawn on top of fog so it is fully visible)
+      // D. DRAW THE MAUSE ITSELF! (Drawn on top of fog so it is fully visible)
       ctx.save();
       ctx.translate(localMousePos.x, localMousePos.y);
       ctx.rotate(mouseAngle);
@@ -1211,7 +1212,7 @@ export default function App() {
       ctx.arc(0, 0, 7, 0, Math.PI * 2);
       ctx.stroke();
 
-      // E. ACCESSORIES RENDERING ON CHIPMOUSE
+      // E. ACCESSORIES RENDERING ON MAUSE
       if (activeAccessory === "bowtie") {
         // Red Bowtie at back of head/neck
         ctx.fillStyle = "#EF4444";
@@ -1302,7 +1303,7 @@ export default function App() {
     return () => {
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
     };
-  }, [screen, isGameActive, gameState, levelData, activeAccessory, activeLightColor]);
+  }, [screen, isGameActive, gameState, levelData, activeAccessory, activeLightColor, canvasMounted]);
 
   // --- MOUSE/TOUCH INTERACTION ON CANVAS ---
   const handleCanvasInteraction = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
@@ -1384,7 +1385,7 @@ export default function App() {
   };
 
   return (
-    <div id="chipmouse-root" className="min-h-screen bg-[#FFFBF7] text-slate-800 font-sans flex flex-col justify-between overflow-x-hidden select-none">
+    <div id="mause-root" className="min-h-screen bg-[#FFFBF7] text-slate-800 font-sans flex flex-col justify-between overflow-x-hidden select-none">
       
       {/* --- HEADER BAR --- */}
       <header className="px-6 py-4 bg-white/80 backdrop-blur-md border-b border-orange-50/50 shadow-sm flex items-center justify-between sticky top-0 z-40">
@@ -1394,7 +1395,7 @@ export default function App() {
           </div>
           <div>
             <h1 className="text-xl font-extrabold tracking-tight bg-gradient-to-r from-amber-600 to-orange-500 bg-clip-text text-transparent">
-              ChipMouse
+              Mause
             </h1>
             <p className="text-xs font-semibold text-amber-500">Sinov Maydoni</p>
           </div>
@@ -1455,7 +1456,7 @@ export default function App() {
                     <div className="absolute top-8 right-12 w-5 h-5 bg-emerald-400 rounded-full border-2 border-white animate-ping"></div>
                     <div className="absolute top-8 right-12 w-5 h-5 bg-emerald-400 rounded-full border-2 border-white"></div>
                   </div>
-                  <h2 className="text-3xl font-black text-slate-800 tracking-tight">ChipMouse</h2>
+                  <h2 className="text-3xl font-black text-slate-800 tracking-tight">Mause</h2>
                   <p className="text-sm font-medium text-slate-500 mt-1">Aqlli sichqonchaning sarguzashtlari</p>
                 </div>
               </div>
@@ -1628,8 +1629,8 @@ export default function App() {
                 {/* Canvas Container */}
                 <div className="relative bg-slate-900 rounded-[2rem] overflow-hidden p-2 shadow-2xl border-4 border-slate-800 max-w-full">
                   <canvas
-                    id="chipmouse-canvas"
-                    ref={canvasRef}
+                    id="mause-canvas"
+                    ref={(el) => { canvasRef.current = el; setCanvasMounted(!!el); }}
                     width={600}
                     height={600}
                     className="w-[320px] h-[320px] sm:w-[450px] sm:h-[450px] md:w-[500px] md:h-[500px] cursor-crosshair rounded-[1.6rem]"
@@ -1998,7 +1999,7 @@ export default function App() {
 
               <div className="prose prose-slate max-w-none text-sm leading-relaxed text-slate-600 space-y-4">
                 <p>
-                  <strong>ChipMouse: Sinov Maydoni</strong> — bu 5-10 yoshli bolalar uchun maxsus ishlab chiqilgan qiziqarli top-down mantiqiy o'yin.
+                  <strong>Mause: Sinov Maydoni</strong> — bu 5-10 yoshli bolalar uchun maxsus ishlab chiqilgan qiziqarli top-down mantiqiy o'yin.
                 </p>
                 <p>
                   Sarguzashtimiz bosh qahramoni — laboratoriyada aqlli chip o'rnatilgan yoqimtoy sichqoncha. U uydagi turli xonalarda pishloq qidiradi, o'z yo'lidagi to'siqlardan oshib o'tadi va eng muhimi — miyasidagi chipni quvvatlab turish uchun batareyalar yig'adi.
@@ -2032,7 +2033,7 @@ export default function App() {
 
       {/* --- FOOTER / CREDIT BAR --- */}
       <footer className="px-6 py-4 bg-white border-t border-slate-50 text-center text-xs font-semibold text-slate-400">
-        <div>ChipMouse © 2026 • 1-Qism (Sinov Maydoni)</div>
+        <div>Mause © 2026 • 1-Qism (Sinov Maydoni)</div>
       </footer>
 
       {/* --- SETTINGS MODAL --- */}
